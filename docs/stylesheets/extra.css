@@ -1,0 +1,282 @@
+/* =========================================================
+   左侧导航：资源管理器 / 目录树风格（参考折叠文件夹 UI）
+   ========================================================= */
+
+:root {
+  --tree-row-h: 2rem;
+  --tree-indent: 1.1rem;
+  --tree-fg: #1f1f1f;
+  --tree-fg-muted: #5f6368;
+  --tree-bg-hover: #f3f3f3;
+  --tree-bg-active: #e8e8e8;
+  --tree-header-bg: #ececec;
+  --tree-icon: 1rem;
+}
+
+[data-md-color-scheme="slate"] {
+  --tree-fg: #e8eaed;
+  --tree-fg-muted: #9aa0a6;
+  --tree-bg-hover: rgba(255, 255, 255, 0.06);
+  --tree-bg-active: rgba(255, 255, 255, 0.12);
+  --tree-header-bg: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- 根目录灰条（类似 SKILL） ---------- */
+
+/* 桌面：用侧栏伪元素做根目录条 */
+@media screen and (min-width: 76.25em) {
+  .md-nav--primary > .md-nav__title {
+    display: none !important; /* 避免与下方伪元素重复 */
+  }
+
+  .md-sidebar--primary .md-sidebar__scrollwrap {
+    position: relative;
+  }
+
+  .md-sidebar--primary .md-sidebar__scrollwrap::before {
+    content: "MBTI 人格百科";
+    display: flex;
+    align-items: center;
+    height: 2.4rem;
+    margin: 0.4rem 0.45rem 0.25rem;
+    padding: 0 0.65rem 0 1.85rem;
+    background: var(--tree-header-bg);
+    color: var(--tree-fg);
+    font-size: 0.78rem;
+    font-weight: 600;
+    border-radius: 4px;
+    box-sizing: border-box;
+  }
+
+  .md-sidebar--primary .md-sidebar__scrollwrap::after {
+    content: "";
+    position: absolute;
+    top: 0.95rem;
+    left: 1rem;
+    width: var(--tree-icon);
+    height: var(--tree-icon);
+    background: var(--tree-fg-muted);
+    pointer-events: none;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+}
+
+/* 移动端抽屉标题 */
+@media screen and (max-width: 76.1875em) {
+  .md-nav--primary > .md-nav__title {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    height: 2.5rem;
+    padding: 0 0.75rem !important;
+    background: var(--tree-header-bg) !important;
+    color: var(--tree-fg) !important;
+    font-size: 0.78rem !important;
+    font-weight: 600;
+    box-shadow: none !important;
+    line-height: 1.2;
+  }
+
+  .md-nav--primary > .md-nav__title .md-nav__button,
+  .md-nav--primary > .md-nav__title .md-logo {
+    display: none !important;
+  }
+
+  .md-nav--primary > .md-nav__title::before {
+    content: "";
+    width: var(--tree-icon);
+    height: var(--tree-icon);
+    flex: 0 0 auto;
+    background: currentColor;
+    opacity: 0.75;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+}
+
+/* 侧栏仓库入口收起，更像纯目录树 */
+.md-nav--primary .md-nav__source {
+  display: none;
+}
+
+/* ---------- 列表基础 ---------- */
+.md-nav--primary .md-nav__list {
+  padding: 0.25rem 0.35rem 0.75rem;
+}
+
+.md-nav--primary .md-nav__item {
+  padding: 0;
+}
+
+.md-nav--primary .md-nav__link {
+  margin: 0 !important;
+  padding: 0.3rem 0.4rem !important;
+  min-height: var(--tree-row-h);
+  color: var(--tree-fg) !important;
+  font-size: 0.78rem !important;
+  font-weight: 400;
+  line-height: 1.3;
+  border-radius: 4px;
+}
+
+.md-nav--primary .md-nav__link:hover,
+.md-nav--primary .md-nav__link:focus {
+  background: var(--tree-bg-hover) !important;
+}
+
+.md-nav--primary .md-nav__link--active {
+  background: var(--tree-bg-active) !important;
+  font-weight: 600;
+  color: var(--tree-fg) !important;
+}
+
+/* ---------- 嵌套缩进（目录层级） ---------- */
+.md-nav--primary .md-nav .md-nav {
+  margin-left: var(--tree-indent);
+  padding-left: 0;
+  border-left: none;
+  background: transparent;
+}
+
+/* 抽屉里自带的返回标题隐藏，避免打断树形 */
+.md-nav--primary .md-nav .md-nav__title {
+  display: none;
+}
+
+/* ---------- 文件夹行：▸ + 📁 + 标题 ---------- */
+.md-nav--primary .md-nav__item--nested > .md-nav__container {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--tree-row-h);
+  padding: 0;
+  margin: 0;
+  border-radius: 4px;
+}
+
+.md-nav--primary .md-nav__item--nested > .md-nav__container:hover {
+  background: var(--tree-bg-hover);
+}
+
+/* 折叠箭头移到最左侧 */
+.md-nav--primary .md-nav__item--nested > .md-nav__container > label.md-nav__link {
+  order: -1;
+  flex: 0 0 1.15rem;
+  width: 1.15rem;
+  min-width: 1.15rem;
+  height: var(--tree-row-h);
+  padding: 0 !important;
+  margin: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+  cursor: pointer;
+}
+
+.md-nav--primary .md-nav__item--nested > .md-nav__container > label.md-nav__link:hover {
+  background: transparent !important;
+}
+
+/* 用自定义三角替换 Material 默认图标 */
+.md-nav--primary .md-nav__item--nested .md-nav__icon {
+  width: 0.7rem !important;
+  height: 0.7rem !important;
+  margin: 0 !important;
+  background: var(--tree-fg-muted) !important;
+  fill: transparent !important;
+  /* 不要 transition：整页/instant 重绘时箭头会「闪一下」 */
+  transition: none !important;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* 关掉 Material 嵌套导航默认展开动画，避免切换页面时侧栏闪动 */
+.md-nav--primary .md-nav {
+  transition: none !important;
+  animation: none !important;
+}
+
+.md-nav--primary .md-nav__item--nested > .md-nav__toggle ~ .md-nav {
+  transition: none !important;
+}
+
+
+.md-nav--primary .md-nav__item--nested .md-nav__icon svg {
+  display: none;
+}
+
+/* 展开：三角朝下 */
+.md-nav--primary .md-nav__item--nested > .md-nav__toggle:checked ~ .md-nav__container .md-nav__icon,
+.md-nav--primary .md-nav__item--nested > .md-nav__toggle:checked ~ label.md-nav__link .md-nav__icon {
+  transform: rotate(90deg);
+}
+
+/* 文件夹图标 + 标题链接 */
+.md-nav--primary .md-nav__item--nested > .md-nav__container > a.md-nav__link {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  padding: 0.3rem 0.35rem 0.3rem 0 !important;
+  background: transparent !important;
+  font-weight: 500;
+}
+
+.md-nav--primary .md-nav__item--nested > .md-nav__container > a.md-nav__link::before {
+  content: "";
+  width: var(--tree-icon);
+  height: var(--tree-icon);
+  flex: 0 0 auto;
+  background: var(--tree-fg-muted);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* 无 indexes 时：整行是 label */
+.md-nav--primary .md-nav__item--nested > label.md-nav__link {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.md-nav--primary .md-nav__item--nested > label.md-nav__link .md-ellipsis::before {
+  content: "";
+  display: inline-block;
+  width: var(--tree-icon);
+  height: var(--tree-icon);
+  margin-right: 0.4rem;
+  vertical-align: -0.15rem;
+  background: var(--tree-fg-muted);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ---------- 文件页：📄 图标 ---------- */
+.md-nav--primary .md-nav__item:not(.md-nav__item--nested) > .md-nav__link {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.md-nav--primary .md-nav__item:not(.md-nav__item--nested) > .md-nav__link::before {
+  content: "";
+  width: var(--tree-icon);
+  height: var(--tree-icon);
+  flex: 0 0 auto;
+  background: var(--tree-fg-muted);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* TOC 复选框那一行不要套文件图标两次 */
+.md-nav--primary .md-nav__item .md-nav__link--active.md-nav__link::before {
+  opacity: 1;
+}
+
+/* 侧栏滚动区更干净 */
+.md-sidebar--primary {
+  background: var(--md-default-bg-color);
+}

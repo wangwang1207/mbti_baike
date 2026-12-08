@@ -1,0 +1,82 @@
+site_name: MBTI 人格百科
+site_description: 深入解读 16 种 MBTI 人格类型，帮你更好地认识自己与他人
+site_author: MBTI Docs
+# 本地预览走根路径 http://127.0.0.1:8000/
+# 若发布到 GitHub 项目页（非用户主站），发布前改成：
+# site_url: https://YOUR_USERNAME.github.io/1009MkDocs/
+site_url: https://YOUR_USERNAME.github.io/1009MkDocs/
+  
+# 仓库信息（gh-deploy 需要）
+repo_name: wangwang1207/mbti_baike
+repo_url: https://github.com/wangwang1207/mbti_baike
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  language: zh
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: 切换到深色模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: 切换到浅色模式
+  features:
+    # 左侧可折叠目录树（不要 tabs / sections / expand）
+    - navigation.indexes      # 点目录名可打开该栏 index.md
+    - navigation.instant      # 无刷新跳转，减轻侧栏闪动
+    - navigation.instant.prefetch
+    - navigation.instant.progress
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+
+plugins:
+  - search:
+      lang:
+        - zh
+        - en
+  # 按 docs/ 目录自动生成导航；各目录下的 .pages 可调标题与顺序
+  - awesome-pages
+  # Material 会读取 md frontmatter 的 title / description 写入 <meta>，用于 SEO
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+  - toc:
+      permalink: true
+  - attr_list
+  - md_in_html
+
+extra_css:
+  - stylesheets/extra.css
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/YOUR_USERNAME/1009MkDocs
+
+# 不再手写 nav：新建 md 放到 docs/ 对应目录即可自动进侧边栏
+# 需要改分组/顺序时，只编辑该目录下的 .pages（不必动本文件）
+
+# title=侧栏短标题，page_title=正文长标题（见 hooks.py）
+hooks:
+  - hooks.py
